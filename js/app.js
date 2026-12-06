@@ -7,10 +7,6 @@
     '點卡禮品卡': '點數',
     '遊戲儲值': '遊戲儲值',
     '主機點數': '主機點數',
-    '日本區': '日本區',
-    '台灣區': '台灣區',
-    '香港區': '香港區',
-    '熱門平台': '熱門平台',
   };
 
   const state = { q: '', cat: 'all' };
@@ -21,9 +17,7 @@
     empty: document.getElementById('emptyState'),
     meta: document.getElementById('resultsMeta'),
     search: document.getElementById('searchInput'),
-    count: document.getElementById('catalogCount'),
     mainNav: document.getElementById('mainNav'),
-    regionChips: document.getElementById('regionChips'),
   };
 
   function isConsolePoints(item) {
@@ -73,14 +67,10 @@
     el.mainNav?.querySelectorAll('[data-cat]').forEach((node) => {
       node.classList.toggle('active', node.getAttribute('data-cat') === state.cat);
     });
-    el.regionChips?.querySelectorAll('[data-cat]').forEach((node) => {
-      node.classList.toggle('active', node.getAttribute('data-cat') === state.cat);
-    });
   }
 
   function setCat(cat, scroll) {
     state.cat = cat || 'all';
-    state.q = state.q; // keep search unless cleared by jump
     syncNav();
     render();
     if (scroll) {
@@ -91,12 +81,11 @@
   function render() {
     const featured = catalog.filter((p) => p.featured);
     const filtered = catalog.filter(matches);
-    if (el.count) el.count.textContent = String(catalog.length);
 
     const showFeatured = !state.q && (state.cat === 'all' || state.cat === 'featured');
     const featuredWrap = document.getElementById('featuredSection');
     if (featuredWrap) featuredWrap.hidden = !showFeatured;
-    if (showFeatured) el.featured.innerHTML = featured.map((p) => card(p, true)).join('');
+    if (showFeatured && el.featured) el.featured.innerHTML = featured.map((p) => card(p, true)).join('');
 
     el.grid.innerHTML = filtered.map((p) => card(p, true)).join('');
     el.empty.classList.toggle('show', filtered.length === 0);
@@ -110,14 +99,6 @@
     const btn = e.target.closest('[data-cat]');
     if (!btn) return;
     e.preventDefault();
-    state.q = '';
-    if (el.search) el.search.value = '';
-    setCat(btn.getAttribute('data-cat'), true);
-  });
-
-  el.regionChips?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-cat]');
-    if (!btn) return;
     state.q = '';
     if (el.search) el.search.value = '';
     setCat(btn.getAttribute('data-cat'), true);

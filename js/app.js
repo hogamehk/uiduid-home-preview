@@ -1,33 +1,43 @@
 (function () {
   const catalog = Array.isArray(window.UIDUID_CATALOG) ? window.UIDUID_CATALOG : [];
-  const cats = [
-    { id: 'all', label: '全部商品' },
-    { id: 'featured', label: '熱門推薦' },
-    { id: '點卡禮品卡', label: '點卡／禮品卡' },
-    { id: '遊戲儲值', label: '遊戲儲值' },
-    { id: '日本區', label: '日本區' },
-    { id: '台灣區', label: '台灣區' },
-    { id: '香港區', label: '香港區' },
-    { id: '熱門平台', label: '熱門平台' },
-  ];
+
+  const catLabels = {
+    all: '全部商品',
+    featured: '熱門推薦',
+    '點卡禮品卡': '點數',
+    '遊戲儲值': '遊戲儲值',
+    '主機點數': '主機點數',
+    '日本區': '日本區',
+    '台灣區': '台灣區',
+    '香港區': '香港區',
+    '熱門平台': '熱門平台',
+  };
 
   const state = { q: '', cat: 'all' };
 
   const el = {
-    chips: document.getElementById('catChips'),
     featured: document.getElementById('featuredGrid'),
     grid: document.getElementById('productGrid'),
     empty: document.getElementById('emptyState'),
     meta: document.getElementById('resultsMeta'),
     search: document.getElementById('searchInput'),
     count: document.getElementById('catalogCount'),
+    mainNav: document.getElementById('mainNav'),
+    regionChips: document.getElementById('regionChips'),
   };
+
+  function isConsolePoints(item) {
+    const hay = `${item.id || ''} ${item.name || ''} ${item.search || ''}`.toLowerCase();
+    return ['psn', 'playstation', 'xbox', 'nintendo', 'eshop', 'steam', 'game pass'].some((k) => hay.includes(k));
+  }
 
   function matches(item) {
     const q = state.q.trim().toLowerCase();
     if (state.cat === 'featured' && !item.featured) return false;
-    if (state.cat !== 'all' && state.cat !== 'featured' && !(item.categories || []).includes(state.cat)) {
-      return false;
+    if (state.cat === '主機點數') {
+      if (!isConsolePoints(item)) return false;
+    } else if (state.cat !== 'all' && state.cat !== 'featured') {
+      if (!(item.categories || []).includes(state.cat)) return false;
     }
     if (!q) return true;
     const hay = `${item.name} ${item.search || ''} ${(item.categories || []).join(' ')}`.toLowerCase();
@@ -59,43 +69,61 @@
     </a>`;
   }
 
-  function renderChips() {
-    el.chips.innerHTML = cats.map((c) =>
-      `<button type="button" class="cat-chip${state.cat === c.id ? ' active' : ''}" data-cat="${c.id}">${c.label}</button>`
-    ).join('');
+  function syncNav() {
+    el.mainNav?.querySelectorAll('[data-cat]').forEach((node) => {
+      node.classList.toggle('active', node.getAttribute('data-cat') === state.cat);
+    });
+    el.regionChips?.querySelectorAll('[data-cat]').forEach((node) => {
+      node.classList.toggle('active', node.getAttribute('data-cat') === state.cat);
+    });
+  }
+
+  function setCat(cat, scroll) {
+    state.cat = cat || 'all';
+    state.q = state.q; // keep search unless cleared by jump
+    syncNav();
+    render();
+    if (scroll) {
+      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function render() {
     const featured = catalog.filter((p) => p.featured);
     const filtered = catalog.filter(matches);
-
     if (el.count) el.count.textContent = String(catalog.length);
 
-    // Featured row only when browsing default / featured and no search
     const showFeatured = !state.q && (state.cat === 'all' || state.cat === 'featured');
     const featuredWrap = document.getElementById('featuredSection');
     if (featuredWrap) featuredWrap.hidden = !showFeatured;
-    if (showFeatured) {
-      el.featured.innerHTML = featured.map((p) => card(p, true)).join('');
-    }
+    if (showFeatured) el.featured.innerHTML = featured.map((p) => card(p, true)).join('');
 
     el.grid.innerHTML = filtered.map((p) => card(p, true)).join('');
     el.empty.classList.toggle('show', filtered.length === 0);
-    const label = cats.find((c) => c.id === state.cat)?.label || '全部商品';
+    const label = catLabels[state.cat] || '全部商品';
     el.meta.textContent = state.q
       ? `搜尋「${state.q}」：找到 ${filtered.length} 項商品`
       : `目前分類：${label} · 顯示 ${filtered.length} 項`;
   }
 
-  el.chips.addEventListener('click', (e) => {
+  el.mainNav?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-cat]');
     if (!btn) return;
-    state.cat = btn.getAttribute('data-cat');
-    renderChips();
-    render();
+    e.preventDefault();
+    state.q = '';
+    if (el.search) el.search.value = '';
+    setCat(btn.getAttribute('data-cat'), true);
   });
 
-  el.search.addEventListener('input', () => {
+  el.regionChips?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cat]');
+    if (!btn) return;
+    state.q = '';
+    if (el.search) el.search.value = '';
+    setCat(btn.getAttribute('data-cat'), true);
+  });
+
+  el.search?.addEventListener('input', () => {
     state.q = el.search.value || '';
     render();
   });
@@ -110,15 +138,12 @@
   document.querySelectorAll('[data-jump-cat]').forEach((node) => {
     node.addEventListener('click', (e) => {
       e.preventDefault();
-      state.cat = node.getAttribute('data-jump-cat');
       state.q = '';
-      el.search.value = '';
-      renderChips();
-      render();
-      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el.search) el.search.value = '';
+      setCat(node.getAttribute('data-jump-cat'), true);
     });
   });
 
-  renderChips();
+  syncNav();
   render();
 })();

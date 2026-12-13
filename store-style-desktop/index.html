@@ -10,6 +10,11 @@
     <style>
       /* 預覽微調：uiduid.com 商品圖是橫幅，縮圖改為 cover；HOT 小標 */
       .thumb img{object-fit:cover;}
+      /* 手機：商品圖是橫幅，縮圖改為完整長圖，不再裁成方塊 */
+      @media (max-width:1023px){
+        .card .thumb{width:132px;height:auto;aspect-ratio:595/335;align-self:center;}
+        .card .thumb img{object-fit:contain;}
+      }
       .hot-mini{display:inline-block;background:#ff4d4f;color:#fff;font-size:9px;font-weight:800;border-radius:5px;padding:1px 5px;vertical-align:1px;margin-left:3px;}
       .plat-icon .emoji{font-size:24px;line-height:1;}
       .search-drop{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:6px;max-height:300px;overflow-y:auto;box-shadow:0 6px 18px rgba(30,40,70,.10);}

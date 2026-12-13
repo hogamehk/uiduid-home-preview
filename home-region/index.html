@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="robots" content="noindex,nofollow">
+    <base href="https://uiduid.com/">
+    <title>UIDUID.COM - 遊戲點卡及儲值服務平台（首頁商品區樣板）</title>
+    <link rel="stylesheet" href="images/fontawesome/css/all.min.css" />
+    <!-- 外部 CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+        <!-- Font Awesome -->
+    <link rel="stylesheet" href="images/fontawesome/css/all.min.css">
+
+    <style>
+      /* 樣板：只改手機上的熱門點數 / 熱充遊戲商品卡，其他區域沿用現有首頁 */
+      @media (max-width: 767px) {
+        .hot-products .products-grid {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .hot-products .product-card {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px;
+          border-radius: 14px;
+        }
+        .hot-products .product-card:hover {
+          transform: none;
+        }
+        .hot-products .product-card-img {
+          width: 132px;
+          height: auto;
+          aspect-ratio: 595 / 335;
+          flex: none;
+          border-radius: 10px;
+          overflow: hidden;
+          background: #2a2a2a;
+        }
+        .hot-products .product-card-img img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+        .hot-products .product-card-info {
+          flex: 1;
+          min-width: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .hot-products .product-card-name {
+          white-space: normal;
+          overflow: visible;
+          text-overflow: unset;
+          font-size: 14px;
+          line-height: 1.35;
+          margin-bottom: 4px;
+        }
+        .hot-products .product-card-desc {
+          margin-bottom: 6px;
+        }
+        .hot-products .product-card-price {
+          justify-content: flex-start;
+          align-items: baseline;
+          gap: 8px;
+          margin-top: 2px;
+        }
+        .hot-products .product-card-discount-price {
+          order: 1;
+          font-size: 16px;
+        }
+        .hot-products .product-card-original-price {
+          order: 2;
+        }
+      }
+    </style>
+
+    <style>
+      .section-hot { display: none; }
+      @media (max-width: 767px) {
+        .section-hot {
+          display: inline-block;
+          background: #ff8c00;
+          color: #fff;
+          font-size: 10px;
+          font-weight: 800;
+          border-radius: 6px;
+          padding: 2px 7px;
+          line-height: 1.4;
+        }
+      }
+    </style>
+</head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18339974234"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18339974234');
+</script>
+
+<body>
+
+<!-- 頂部導航 -->
+<div class="top-nav">
+    <a href="https://www.uiduid.com" class="logo"><img src="images/logo.webp" alt="uiduid.com" style="height:32px;display:block;"></a>
+    <div class="menu-btn">☰</div>
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="搜商品">
+        <!-- 👇 搜尋下拉容器 -->
+        <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+    <div class="nav-actions">
+        <a href="news.html" class="nav-btn">公告新聞</a>
+    </div>
+</div>
+
+<!-- 側邊欄 -->
+<div class="sidebar">
+    <div class="nav-group">
+        <div class="nav-group-title">商品分類</div>
+        <a href="game-card.html">🎮 遊戲點卡</a>
+        <a href="hot-topup.html">⚡ 遊戲儲值</a>
+        <a href="uid-topup.html">🆔 UID TOP UP</a>
+        <a href="ai-membership.html">🔥 Ai積分儲值</a>
+        
+    </div>
+    <div class="nav-group">
+        <div class="nav-group-title">政策條款</div>
+        <a href="payment.html" id="payment-link">💳 支付方式</a>
+        <a href="terms.html">📜 使用條款</a>
+        <a href="sales-terms.html">🛒 銷售條款</a>
+        <a href="privacy.html">🔒 隱私政策</a>
+        <a href="content-policy.html">🚫 禁止內容政策</a>
+    </div>
+</div>
+
+<!-- 輪播圖 -->
+<div class="carousel">
+    <div class="carousel-inner" id="carouselInner"></div>
+    <div class="carousel-indicators" id="carouselIndicators"></div>
+</div>
+
+<!-- 核心業務入口 -->
+<div class="services">
+    <a href="hot-topup.html" class="service-card" style="text-decoration:none;color:inherit;">
+        <div class="service-icon">
+            <img src="images/service-game.webp" alt="" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+            <span hidden>🎮</span>
+        </div>
+        <div class="service-title">儲遊戲</div>
+    </a>
+    <a href="game-card.html" class="service-card" style="text-decoration:none;color:inherit;">
+        <div class="service-icon">
+            <img src="images/service-points.webp" alt="" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+            <span hidden>⚡</span>
+        </div>
+        <div class="service-title">點數卡</div>
+    </a>
+    <a href="uid-topup.html" class="service-card" style="text-decoration:none;color:inherit;">
+        <div class="service-icon">
+            <img src="images/service-card.webp" alt="" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+            <span hidden>🛡️</span>
+        </div>
+        <div class="service-title">UID直充</div>
+    </a>
+    <div class="service-card" data-chat-trigger="true" role="button" tabindex="0" aria-label="開啟24h客服聊天">
+        <div class="service-icon">
+            <img src="images/service-support.webp" alt="" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+            <span hidden>💬</span>
+        </div>
+        <div class="service-title">搵客服</div>
+    </div>
+</div>
+
+<!-- 熱門遊戲點卡 -->
+<div class="hot-products">
+    <div class="section-title">
+        熱門點數 <span class="section-hot">HOT</span>
+        <a href="game-card.html" class="see-more">查看更多</a>
+    </div>
+    <div class="products-grid">
+        <div class="product-card" data-key="美區iTunes Gift Card" data-img="images/buy-us-apple-gift-card.webp">
+            <a href="https://uiduid.com/buy-us-apple-gift-card.html" class="product-card-img" style="display:block;text-decoration:none;">
+                <img src="images/buy-us-apple-gift-card.webp" alt="美區iTunes Gift Card" style="width:100%;height:100%;object-fit:cover;">
+            </a>
+            <div class="product-card-info">
+                <div class="product-card-name">美區iTunes Gift Card
+                    <span class="hot-tag">HOT</span></div>  
+                  <div class="product-card-name">即買即發</div>
+                <div class="product-card-desc">官方序號，提供3USD~100usd</div>
+                <div class="product-card-price">
+                    <span class="product-card-original-price">HK$887</span>
+                    <span class="product-card-discount-price">HK$830</span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-key="psn-hk" data-img="images/psn-hk.webp">
+            <a href="buy-psn-hk.html" class="product-card-img" style="display:block;text-decoration:none;">
+                <img src="images/psn-hk.webp" alt="psn-hk" style="width:100%;height:100%;object-fit:cover;">
+            </a>
+            <div class="product-card-info">
+                <div class="product-card-name">香港 PlayStation Store禮物卡</div>
+                <div class="product-card-name">追加內容和會員資格等各種內容</div>
+                <div class="product-card-desc">即買即用，提供 80~750點面額</div>
+                <div class="product-card-price">
+                    <span class="product-card-original-price">HK$750</span>
+                    <span class="product-card-discount-price">HK$710</span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-key="DMM Point Card" data-img="images/dmm-prepaid-card.webp">
+            <a href="japan-dmm-points.html" class="product-card-img" style="display:block;text-decoration:none;">
+                <img src="images/dmm-prepaid-card.webp" alt="DMM Point Card" style="width:100%;height:100%;object-fit:cover;">
+            </a>
+            <div class="product-card-info">
+                <div class="product-card-name">DMM Point Card<span class="hot-tag">HOT</span></div>
+                <div class="product-card-name">日本最方便的課金點數</div>
+                <div class="product-card-desc">官方序號，支援 500~100000 日圓多面額</div>
+                <div class="product-card-price">
+                    <span class="product-card-original-price">HK$545</span>
+                    <span class="product-card-discount-price">HK$521</span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-key="日本 iTunes Gift Card" data-img="images/buy-japan-itunes-gift-card-hk-mo.webp">
+            <a href="japan-itunes-gift-card.html" class="product-card-img" style="display:block;text-decoration:none;">
+                <img src="images/buy-japan-itunes-gift-card-hk-mo.webp" alt="日本 iTunes Gift Card" style="width:100%;height:100%;object-fit:cover;">
+            </a>
+            <div class="product-card-info">
+            <div class="product-card-name">日本 iTunes Gift Card 10000円<span class="hot-tag">HOT</span></div>    
+                <div class="product-card-name">日本 App Store 專用</div>
+                <div class="product-card-desc">官方卡密，支援 160 至 10000 點多面額</div>
+                <div class="product-card-price">
+                    <span class="product-card-original-price">HK$545</span>
+                    <span class="product-card-discount-price">HK$522</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 最近熱充遊戲 -->
+<div class="hot-products">
+    <div class="section-title">
+        熱充遊戲 <span class="section-hot">HOT</span>
+        <a href="hot-topup.html" class="see-more">查看更多</a>
+    </div>
+    <div class="products-grid">
+        <div class="product-card" data-key="王者榮燿" data-img="images/pvp.webp">
+            <a href="pvp.html" class="product-card-img" style="display:block;text-decoration:none;">
+                <img src="images/pvp.webp" alt="王者榮燿" style="width:100%;height:100%;object-fit:cover;">
+            </a>
+            <div class="product-card-info">
+                <div class="product-card-name">王者榮燿<span class="hot-tag">HOT</span></div>
+                <div class="product-card-desc">iOS秒充到賬，官方渠道，支持所有系統60點券~12980點券</div>
+                <div class="product-card-price">
+                    <span class="product-card-original-price">HK$1609</span>
+                    <span class="product-card-discount-price">HK$1557</span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-key="Ro仙境傳說:世界之旅" data-img="images/buy-gnjoy-hk-ro.webp">
+            <a href="roworld-gravity-topup.html" class="product-card-img" style="display:block;text-decoration:none;">
+                <img src="images/buy-gnjoy-hk-ro.webp" alt="Ro仙境傳說:世界之旅" style="width:100%;height:100%;object-fit:cover;">
+            </a>
+            <div class="product-card-info">
+                <div class="product-card-name">Ro仙境傳說世界之旅<span class="hot-tag">HOT</span></div>
+                <div class="product-card-desc">官方儲值，無延遲秒到賬，60 星石~129980 星石</div>
+                <div class="product-card-price">
+                    <span class="product-card-original-price">HK$9</span>
+                    <span class="product-card-discount-price">HK$14260</span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-key="魔物獵人：旅人" data-img="images/mh-outlanders-hktw-uid.webp">
+            <a href="mh-outlanders-hktw-uid.html" class="product-card-img" style="display:block;text-decoration:none;">
+                <img src="images/mh-outlanders-hktw-uid.webp" alt="絕區零" style="width:100%;height:100%;object-fit:cover;">
+            </a>
+            <div class="product-card-info">
+                <div class="product-card-name">魔物獵人：旅人<span class="hot-tag">HOT</span></div>
+                <div class="product-card-desc">使用Role ID即可儲值，HK$8起</div>
+                <div class="product-card-price">
+                    <span class="product-card-original-price">HK$788</span>
+                    <span class="product-card-discount-price">HK$665</span>
+                </div>
+            </div>
+        </div>
+        <div class="product-card" data-key="PUBG MOBILE" data-img="images/pubgm.webp">
+            <a href="pubg-mobile.html" class="product-card-img" style="display:block;text-decoration:none;">
+                <img src="images/pubgm.webp" alt="鳴潮" style="width:100%;height:100%;object-fit:cover;">
+            </a>
+            <div class="product-card-info">
+                <div class="product-card-name">PUBG MOBILE<span class="hot-tag">HOT</span></div>
+                <div class="product-card-desc">PUBG MOBILE UID 直充，HK$8起</div>
+                <div class="product-card-price">
+                    <span class="product-card-original-price">HK$788</span>
+                    <span class="product-card-discount-price">HK$740</span>
+                </div>
+            </div>
+        </div>
+</div>
+</div>
+
+<!-- 平台優勢 -->
+<div class="advantages">
+    <div class="advantage-card">
+        <div class="advantage-icon">⚡</div>
+        <div class="advantage-title">秒充到賬</div>
+        <div class="advantage-desc">絕大部分商品實現即買即發、API充值，無需等待，秒級到賬</div>
+    </div>
+    <div class="advantage-card">
+        <div class="advantage-icon">🛡️</div>
+        <div class="advantage-title">安全可靠</div>
+        <div class="advantage-desc">多年行業經驗，正規渠道貨源，保障賬號安全，無風險充值</div>
+    </div>
+    <div class="advantage-card">
+        <div class="advantage-icon">💰</div>
+        <div class="advantage-title">價格優惠</div>
+        <div class="advantage-desc">廠商直供，省去中間環節，價格優於自充，實惠給到玩家</div>
+    </div>
+    <div class="advantage-card" data-chat-trigger="true" role="button" tabindex="0" aria-label="開啟24小時客服聊天">
+        <div class="advantage-icon">🕒</div>
+        <div class="advantage-title">24小時服務</div>
+        <div class="advantage-desc">全年無休，24小時在線，隨時解答您的購買和充值</div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="footer-content">
+        <div class="footer-text">© 2026 <span>uiduid.com</span> All Rights Reserved</div>
+        <div class="footer-desc" style="font-size: 13px; line-height: 1.6;">本商城僅提供數位商品，所有商標及版權歸原廠所有</div>
+    </div>
+</div>
+
+<!-- ✅ 引入本地 JS（取代 Firebase） -->
+<script>
+// 搜索產品自動完成
+let searchData = [];
+fetch('data/search_products.json')
+    .then(res => res.json())
+    .then(data => { searchData = data; });
+
+const searchInput = document.querySelector('.search-input');
+const searchDropdown = document.getElementById('searchDropdown');
+
+searchInput.addEventListener('input', function() {
+    const val = this.value.trim().toLowerCase();
+    if (!val) {
+        searchDropdown.innerHTML = '';
+        searchDropdown.classList.remove('show');
+        return;
+    }
+    const results = searchData.filter(item => item.name.toLowerCase().includes(val));
+    if (results.length === 0) {
+        searchDropdown.innerHTML = '<div class="search-result-item">無匹配商品</div>';
+        searchDropdown.classList.add('show');
+        return;
+    }
+    searchDropdown.innerHTML = results.map(item =>
+        `<a class="search-result-item" href="${item.link}">${item.name}</a>`
+    ).join('');
+    searchDropdown.classList.add('show');
+});
+
+// 點擊外部隱藏下拉
+document.addEventListener('click', function(e) {
+    if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+        searchDropdown.classList.remove('show');
+    }
+});
+</script>
+<script src="js/home.js"></script>
+<script src="js/main.js"></script>
+<script>
+// 24h 客服入口：點擊文案卡片可直接打開 Tawk 聊天窗
+const TAWK_CHAT_URL = 'https://tawk.to/chat/5e145a9527773e0d832c3ff6/default';
+
+function openLiveChat() {
+    if (window.Tawk_API) {
+        if (typeof window.Tawk_API.maximize === 'function') {
+            window.Tawk_API.maximize();
+            return;
+        }
+        if (typeof window.Tawk_API.toggle === 'function') {
+            window.Tawk_API.toggle();
+            return;
+        }
+    }
+
+    // 若第三方腳本被攔截或尚未載入，使用官方聊天連結兜底。
+    window.open(TAWK_CHAT_URL, '_blank', 'noopener,noreferrer');
+}
+
+function bindLiveChatTriggers() {
+    const triggers = document.querySelectorAll('[data-chat-trigger="true"]');
+    triggers.forEach(function (el) {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', openLiveChat);
+        el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLiveChat();
+            }
+        });
+    });
+}
+
+// 👇 補上主頁缺失的側邊欄開關功能
+function toggleSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    if (sidebar) {
+        sidebar.classList.toggle('active');
+    }
+}
+
+// 點擊漢堡按鈕時觸發
+document.addEventListener('DOMContentLoaded', function () {
+    bindLiveChatTriggers();
+
+    const menuBtn = document.querySelector('.menu-btn');
+    if (menuBtn) {
+        menuBtn.addEventListener('click', toggleSidebar);
+    }
+
+    // 點擊外部關閉側邊欄
+    document.addEventListener('click', function (e) {
+        const sidebar = document.querySelector('.sidebar');
+        const menuBtn = document.querySelector('.menu-btn');
+        if (sidebar && sidebar.classList.contains('active') &&
+            !sidebar.contains(e.target) && 
+            !menuBtn?.contains(e.target)) {
+            sidebar.classList.remove('active');
+        }
+    });
+});
+</script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.onLoad = function() {
+    console.log('Tawk chat loaded');
+};
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/5e145a9527773e0d832c3ff6/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>
